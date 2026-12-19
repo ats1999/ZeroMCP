@@ -1,0 +1,1 @@
+"""ZeroMCP backend application."""

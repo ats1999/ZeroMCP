@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 224 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 40% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 40% 10%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 96%;
+    --secondary-foreground: 224 30% 18%;
+    --muted: 220 20% 96%;
+    --muted-foreground: 220 12% 45%;
+    --accent: 220 24% 95%;
+    --accent-foreground: 224 30% 18%;
+    --destructive: 0 74% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 18% 90%;
+    --input: 220 18% 88%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: rgb(139 92 246 / 0.18);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(148 163 184 / 0.45);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(100 116 139 / 0.6);
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .markdown-body {
+    @apply text-sm leading-7 text-foreground;
+  }
+  .markdown-body h1 {
+    @apply mb-4 mt-2 text-xl font-semibold tracking-tight;
+  }
+  .markdown-body h2 {
+    @apply mb-2 mt-6 text-base font-semibold tracking-tight;
+  }
+  .markdown-body h3 {
+    @apply mb-2 mt-5 text-sm font-semibold;
+  }
+  .markdown-body p {
+    @apply my-2.5 text-muted-foreground;
+  }
+  .markdown-body ul {
+    @apply my-2 list-disc space-y-1 pl-5 text-muted-foreground;
+  }
+  .markdown-body ol {
+    @apply my-2 list-decimal space-y-1 pl-5 text-muted-foreground;
+  }
+  .markdown-body li > p {
+    @apply my-0;
+  }
+  .markdown-body code {
+    @apply rounded bg-muted px-1 py-0.5 font-mono text-[11px] text-violet-700;
+  }
+  .markdown-body pre {
+    @apply my-3 overflow-auto rounded-lg bg-zinc-950 p-3 text-zinc-200;
+  }
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-[11px] text-zinc-200;
+  }
+  .markdown-body blockquote {
+    @apply my-3 border-l-2 border-violet-300 pl-4 text-xs italic text-muted-foreground;
+  }
+  .markdown-body a {
+    @apply text-primary underline-offset-2 hover:underline;
+  }
+  .markdown-body table {
+    @apply my-3 w-full border-collapse text-xs;
+  }
+  .markdown-body th {
+    @apply border border-border bg-muted/50 px-2 py-1.5 text-left font-medium;
+  }
+  .markdown-body td {
+    @apply border border-border px-2 py-1.5 text-muted-foreground;
+  }
+  .markdown-body hr {
+    @apply my-5 border-border;
+  }
+}
+
+@layer utilities {
+  .page-enter {
+    animation: fade-up 350ms ease-out both;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

@@ -1,0 +1,21 @@
+[project]
+name = "zeromcp"
+version = "0.1.0"
+description = "ZeroMCP - skill registry, hybrid search, and autonomous tool compilation."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0",
+    "uvicorn[standard]>=0.32.0,<1.0",
+    "sqlalchemy>=2.0.36,<3.0",
+    "psycopg[binary]>=3.2.3,<4.0",
+    "pgvector>=0.3.6,<1.0",
+    "pydantic>=2.9.0,<3.0",
+    "python-multipart>=0.0.17,<1.0",
+    "httpx>=0.27.2,<1.0",
+    "boto3>=1.35.0,<2.0",
+    "PyYAML>=6.0.2,<7.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
